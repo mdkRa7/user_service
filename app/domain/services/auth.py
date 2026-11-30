@@ -156,16 +156,7 @@ class AuthService:
             raise TokenValidationError()
         if user.is_blocked:
             raise UserBlockedError()
-        the_rest_of_old_token_ttl = refresh_payload["exp"] - int(time.time())
-        if the_rest_of_old_token_ttl <= 0:
-            raise TokenValidationError()
-        token_id = hashlib.sha256(refresh_token.encode()).hexdigest()
-        if not await self._redis.set(
-            name=f"blacklist:{token_id}",
-            value=1,
-            nx=True,
-            ex=the_rest_of_old_token_ttl,
-        ):
+        if refresh_payload["exp"] <= int(time.time()):
             raise TokenValidationError()
         return user
 
