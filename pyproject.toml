@@ -40,3 +40,6 @@ dev = [
 
 [tool.vercel]
 entrypoint = "vercel_entry:app"
+
+[tool.uv]
+package = false
