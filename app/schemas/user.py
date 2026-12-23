@@ -28,21 +28,21 @@ class UserSchemaAdd(UserschemaBase):
     def validate_password(cls, value: SecretStr) -> SecretStr:
         password = value.get_secret_value()
         if len(password) < 10:
-            raise ValueError("The password must contain at least 10 symbols")
+            raise ValueError("Пароль должен содержать не менее 10 символов.")
         if len(password) > 128:
-            raise ValueError("The password must contain at most 128 symbols")
+            raise ValueError("Пароль должен содержать не более 128 символов.")
         if not any(c.isupper() for c in password):
-            raise ValueError("The password must contain at least one uppercase letter")
+            raise ValueError("Пароль должен содержать хотя бы одну заглавную букву.")
         if not any((c.islower() for c in password)):
-            raise ValueError("The password must contain at least one lowercase letter")
+            raise ValueError("Пароль должен содержать хотя бы одну строчную букву.")
         if not any(c.isdigit() for c in password):
-            raise ValueError("The password must contain at least one digit")
+            raise ValueError("Пароль должен содержать хотя бы одну цифру.")
         return value
 
     @model_validator(mode="after")
     def validate_passwords_match(self) -> "UserSchemaAdd":
         if self.password.get_secret_value() != self.password_confirm.get_secret_value():
-            raise ValueError("Passwords do not match")
+            raise ValueError("Пароли не совпадают.")
         return self
 
 

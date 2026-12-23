@@ -2,17 +2,26 @@ import uuid
 
 from core import jwt_creator, limiter, settings
 from domain.enums import Role
-from fastapi import FastAPI, Response
-from slowapi import _rate_limit_exceeded_handler
+from fastapi import FastAPI, Request, Response, status
+from fastapi.responses import JSONResponse
 from slowapi.errors import RateLimitExceeded
+
+
+async def rate_limit_exceeded_handler(
+    _request: Request, _exc: RateLimitExceeded
+) -> JSONResponse:
+    return JSONResponse(
+        status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+        content={
+            "detail": "Слишком много попыток. Подождите несколько минут и попробуйте снова."
+        },
+        headers={"Retry-After": "60"},
+    )
 
 
 def register_limiter_handler(app: FastAPI) -> None:
     app.state.limiter = limiter
-    app.add_exception_handler(
-        RateLimitExceeded,
-        _rate_limit_exceeded_handler,
-    )
+    app.add_exception_handler(RateLimitExceeded, rate_limit_exceeded_handler)
 
 
 def delete_cookies(response: Response) -> None:

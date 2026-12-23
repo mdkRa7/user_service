@@ -52,7 +52,7 @@ class AuthService:
         cooldown_key = f"verify_email:cooldown:{email}"
         if not await self._redis.set(cooldown_key, 1, nx=True, ex=60):
             raise TooManyRequestsError(
-                "A confirmation code was sent recently. Try again in a minute."
+                "Код подтверждения уже отправлен. Повторите попытку через минуту."
             )
         await self._redis.delete(f"verify_email:attempts:{email}")
 
@@ -121,7 +121,7 @@ class AuthService:
         if attempts > 5:
             await self._redis.delete(f"verify_email:{email}")
             raise TooManyRequestsError(
-                "Too many incorrect attempts. Request a new confirmation code."
+                "Слишком много неверных попыток. Запросите новый код."
             )
 
         json_data = await self._redis.get(f"verify_email:{email}")

@@ -4,50 +4,50 @@
 
 class InvalidTokenTypeError(Exception):
     # its the best thing i have ever made for the last time
-    def __init__(self, message: str = "This token type does not match"):
+    def __init__(self, message: str = "Неверный тип токена. Войдите снова."):
         super().__init__(message)
 
 
 class TokenValidationError(Exception):
-    def __init__(self, message: str = "Invalid token"):
+    def __init__(self, message: str = "Сессия истекла. Войдите снова."):
         super().__init__(message)
 
 
 class IntegrityConstraintError(Exception):
-    def __init__(self, message: str = "Email already exists"):
+    def __init__(self, message: str = "Аккаунт с таким email уже существует."):
         super().__init__(message)
 
 
 class DatabaseError(Exception):
-    def __init__(self, message: str = "Database failure"):
+    def __init__(self, message: str = "Сервис временно недоступен. Попробуйте позже."):
         super().__init__(message)
 
 
 class InvalidCredentialsError(Exception):
-    def __init__(self, message: str = "Invalid credentials"):
+    def __init__(self, message: str = "Неверный email или пароль."):
         super().__init__(message)
 
 
 class UserBlockedError(Exception):
-    def __init__(self, message: str = "User blocked"):
+    def __init__(self, message: str = "Аккаунт заблокирован. Обратитесь к администратору."):
         super().__init__(message)
 
 
 class InvalidCodeError(Exception):
-    def __init__(self, message: str = "Invalid or expired confirmation code"):
+    def __init__(self, message: str = "Неверный или устаревший код подтверждения."):
         super().__init__(message)
 
 
 class TooManyRequestsError(Exception):
-    def __init__(self, message: str = "Too many requests. Try again later."):
+    def __init__(self, message: str = "Слишком много попыток. Попробуйте позже."):
         super().__init__(message)
 
 
 class EmailQuotaExceededError(Exception):
-    def __init__(self, message: str = "Email sending limit reached for today."):
+    def __init__(self, message: str = "Лимит отправки писем на сегодня исчерпан. Попробуйте завтра."):
         super().__init__(message)
 
 
 class CaptchaError(Exception):
-    def __init__(self, message: str = "Captcha verification failed."):
+    def __init__(self, message: str = "Не удалось пройти проверку безопасности. Попробуйте ещё раз."):
         super().__init__(message)

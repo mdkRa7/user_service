@@ -15,7 +15,7 @@ async def verify_turnstile(token: str | None, remote_ip: str | None = None) -> N
     if not token:
         raise CaptchaError()
     if not settings.turnstile.secret:
-        raise CaptchaError("Captcha is not configured")
+        raise CaptchaError("Проверка безопасности временно недоступна. Попробуйте позже.")
 
     payload = {
         "secret": settings.turnstile.secret,
@@ -29,7 +29,7 @@ async def verify_turnstile(token: str | None, remote_ip: str | None = None) -> N
             response = await client.post(settings.turnstile.verify_url, data=payload)
         result = response.json()
     except (httpx.HTTPError, ValueError) as exc:
-        raise CaptchaError("Captcha verification is unavailable") from exc
+        raise CaptchaError("Проверка безопасности временно недоступна. Попробуйте позже.") from exc
 
     if response.status_code != 200 or not result.get("success"):
         raise CaptchaError()

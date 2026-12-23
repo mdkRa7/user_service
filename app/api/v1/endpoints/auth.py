@@ -33,19 +33,19 @@ async def register_user(
     if not settings.auth.email_verification:
         await service.register_user_without_verification(user_data)
         return {
-            "message": "Registered. Email verification is disabled, you can log in now",
+            "message": "Регистрация завершена. Подтверждение email отключено, можно войти.",
             "verification_required": False,
         }
     # Verification ON: send a code by email, the account is created in /verify-email.
     demo_code = await service.register_user(user_data, background_tasks)
     if demo_code:
         return {
-            "message": "Demo mode: email sending is skipped, use the code below",
+            "message": "Демо-режим: письмо не отправляется, используйте код ниже.",
             "demo_code": demo_code,
             "verification_required": True,
         }
     return {
-        "message": "Confirmation code sent to email",
+        "message": "Код подтверждения отправлен на email.",
         "verification_required": True,
     }
 
@@ -60,7 +60,7 @@ async def login_user(
 ):
     obj = await service.login_user(user_data)
     set_cookies(response, obj.id, obj.role)
-    return {"detail": "Logged in successfully"}
+    return {"detail": "Вход выполнен."}
 
 
 # Second step of registration, used only when CONFIG__AUTH__EMAIL_VERIFICATION=true.
@@ -78,7 +78,7 @@ async def verify_email(
 @router.post("/logout")
 async def logout(response: Response):
     delete_cookies(response)
-    return {"message": "Logged out successfully"}
+    return {"message": "Выход выполнен."}
 
 
 @router.post("/refresh")
@@ -89,4 +89,4 @@ async def refresh(
 ):
     user = await service.refresh(refresh_token)
     set_cookies(response, user.id, user.role)
-    return {"message": "Token successfully refreshed"}
+    return {"message": "Токен успешно обновлён."}
